@@ -1,0 +1,611 @@
+/* ==========================================================================
+   Mobile-first stylesheet.
+   Base rules target phones; the media query at the bottom widens the layout
+   for tablets and desktop.
+   ========================================================================== */
+
+/* ---------- Base ---------- */
+
+:root {
+  --accent: #1a73e8;
+  --accent-dark: #1558b0;
+  --text: #1f2937;
+  --text-muted: #6b7280;
+  --border: #d1d5db;
+  --danger: #dc2626;
+
+  /* Height of the fixed bottom tab bar, excluding the safe-area inset */
+  --nav-height: 3.75rem;
+
+  font-family: system-ui, 'Segoe UI', Roboto, sans-serif;
+  line-height: 1.5;
+  color: var(--text);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: linear-gradient(160deg, #eef4fd 0%, #f9fafb 55%, #e8f0fa 100%);
+  min-height: 100vh;
+  /* Stop iOS from auto-inflating text in landscape */
+  -webkit-text-size-adjust: 100%;
+}
+
+/* Remove the grey tap flash on touch devices */
+button {
+  -webkit-tap-highlight-color: transparent;
+  font-family: inherit;
+}
+
+/* ---------- App shell ---------- */
+
+.app {
+  min-height: 100vh;
+  min-height: 100dvh; /* accounts for mobile browser chrome */
+  display: flex;
+  flex-direction: column;
+}
+
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  padding: 0.85rem 1rem;
+  padding-top: calc(0.85rem + env(safe-area-inset-top));
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border);
+  text-align: center;
+}
+
+.brand {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--accent-dark);
+}
+
+.app-main {
+  flex: 1;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 1.25rem 1rem;
+}
+
+/* Auth screens have no tab bar, so centre them vertically */
+.app-main:not(.has-nav) {
+  align-items: center;
+  padding: 2rem 1rem;
+}
+
+/* Leave room for the fixed tab bar so content is never hidden behind it */
+.app-main.has-nav {
+  padding-bottom: calc(var(--nav-height) + env(safe-area-inset-bottom) + 1.25rem);
+}
+
+/* ---------- Bottom tab bar ---------- */
+
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 20;
+  display: flex;
+  height: var(--nav-height);
+  padding-bottom: env(safe-area-inset-bottom);
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(8px);
+  border-top: 1px solid var(--border);
+}
+
+.nav-tab {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.15rem;
+  border: none;
+  background: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  padding: 0.35rem 0;
+  transition: color 0.15s;
+}
+
+.nav-tab.is-active {
+  color: var(--accent);
+}
+
+.nav-tab:active {
+  background: rgba(26, 115, 232, 0.06);
+}
+
+.nav-icon {
+  width: 22px;
+  height: 22px;
+}
+
+.nav-label {
+  font-size: 0.7rem;
+  font-weight: 500;
+}
+
+/* ---------- Auth forms (login / register) ---------- */
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  width: 100%;
+  max-width: 420px;
+}
+
+.auth-form h1 {
+  font-size: 1.6rem;
+  margin: 0;
+  text-align: center;
+}
+
+.subtitle {
+  margin: 0 0 1.5rem;
+  text-align: center;
+  color: var(--text-muted);
+}
+
+.auth-form label {
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.auth-form input {
+  /* 16px minimum stops iOS Safari zooming in when the field is focused */
+  font-size: 16px;
+  padding: 0.8rem 0.85rem;
+  min-height: 44px; /* comfortable touch target */
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.9);
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.auth-form input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(26, 115, 232, 0.15);
+}
+
+.auth-form input[aria-invalid='true'] {
+  border-color: var(--danger);
+}
+
+.auth-form input[aria-invalid='true']:focus {
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.15);
+}
+
+.field-error {
+  color: var(--danger);
+  font-size: 0.8rem;
+  margin-top: -0.25rem;
+}
+
+/* Password field with show/hide toggle */
+
+.password-field {
+  position: relative;
+  display: flex;
+}
+
+.password-field input {
+  flex: 1;
+  width: 100%;
+  padding-right: 4.25rem;
+}
+
+.password-toggle {
+  position: absolute;
+  top: 50%;
+  right: 0.35rem;
+  transform: translateY(-50%);
+  min-height: 40px;
+  padding: 0.25rem 0.75rem;
+  border: none;
+  background: none;
+  color: var(--accent);
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+/* ---------- Buttons ---------- */
+
+button[type='submit'] {
+  margin-top: 1.25rem;
+  width: 100%;
+  min-height: 48px;
+  padding: 0.8rem 2rem;
+  border: none;
+  border-radius: 8px;
+  background-color: var(--accent);
+  color: white;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.15s, transform 0.1s;
+}
+
+button[type='submit']:active {
+  transform: scale(0.98);
+}
+
+.action-button {
+  min-height: 48px;
+  padding: 0.85rem 1.5rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.8);
+  color: var(--accent-dark);
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 0.15s, box-shadow 0.15s, transform 0.1s;
+}
+
+.action-button:active {
+  transform: scale(0.98);
+}
+
+.secondary-button {
+  min-height: 44px;
+  padding: 0.6rem 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.8);
+  color: var(--accent-dark);
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: border-color 0.15s;
+}
+
+.logout-button {
+  min-height: 48px;
+  padding: 0.75rem 1.75rem;
+  border: none;
+  border-radius: 8px;
+  background-color: var(--accent);
+  color: white;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background-color 0.15s, transform 0.1s;
+}
+
+.logout-button:active {
+  transform: scale(0.98);
+}
+
+.full-width {
+  display: block;
+  width: 100%;
+}
+
+.full-width + .full-width {
+  margin-top: 0.75rem;
+}
+
+/* ---------- Links between pages ---------- */
+
+.switch-link {
+  margin: 1.25rem 0 0;
+  font-size: 0.9rem;
+  text-align: center;
+  color: var(--text-muted);
+}
+
+.link-button {
+  margin: 0;
+  padding: 0.25rem;
+  border: none;
+  background: none;
+  color: var(--accent);
+  cursor: pointer;
+  font-size: inherit;
+  text-decoration: underline;
+}
+
+/* ---------- Home ---------- */
+
+.home {
+  width: 100%;
+  max-width: 900px;
+}
+
+.home h1 {
+  font-size: 1.5rem;
+  margin: 0 0 0.35rem;
+}
+
+.home-head {
+  margin-bottom: 1.5rem;
+}
+
+.home-head .subtitle {
+  margin: 0;
+  text-align: left;
+}
+
+/* Summary sections */
+
+.summary-grid {
+  display: grid;
+  grid-template-columns: 1fr; /* single column on phones */
+  gap: 1rem;
+}
+
+.summary-card {
+  display: flex;
+  flex-direction: column;
+  padding: 1.25rem;
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: 0 4px 14px rgba(26, 115, 232, 0.06);
+}
+
+.summary-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.summary-card-head h2 {
+  font-size: 1.1rem;
+  margin: 0;
+}
+
+.summary-icon {
+  font-size: 1.4rem;
+}
+
+.summary-stats {
+  display: flex;
+  gap: 1.25rem;
+  margin-bottom: 1rem;
+}
+
+.summary-stat {
+  display: flex;
+  flex-direction: column;
+}
+
+.summary-stat-value {
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: var(--accent-dark);
+  line-height: 1.2;
+}
+
+.summary-stat-label {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.summary-note {
+  margin: 0 0 1.25rem;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+/* Push the card's button to the bottom so cards align */
+.summary-card .action-button {
+  margin-top: auto;
+  width: 100%;
+}
+
+/* ---------- Dashboard pages (usage / alerts / account) ---------- */
+
+.dashboard {
+  width: 100%;
+  max-width: 900px;
+}
+
+.dashboard-head {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.dashboard-head h1 {
+  font-size: 1.4rem;
+  margin: 0;
+}
+
+.back-button {
+  min-height: 40px;
+  padding: 0.4rem 0.85rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.8);
+  color: var(--accent-dark);
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: border-color 0.15s;
+}
+
+.stat-grid {
+  display: grid;
+  /* Two compact tiles per row on a phone */
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.stat-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  padding: 1rem;
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.stat-label {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.stat-value {
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: var(--accent-dark);
+}
+
+.stat-unit {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.panel {
+  padding: 1.25rem;
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  margin-bottom: 1.25rem;
+}
+
+.panel h2 {
+  font-size: 1.05rem;
+  margin: 0 0 1rem;
+}
+
+.chart-placeholder,
+.alerts-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 180px;
+  border: 2px dashed var(--border);
+  border-radius: 8px;
+  color: var(--text-muted);
+  text-align: center;
+  padding: 1rem;
+  font-size: 0.9rem;
+}
+
+.alerts-placeholder {
+  min-height: 120px;
+}
+
+/* ---------- Account ---------- */
+
+.detail-list {
+  margin: 0;
+}
+
+.detail-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.detail-row:last-child {
+  border-bottom: none;
+}
+
+.detail-row dt {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.detail-row dd {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 500;
+  text-align: right;
+  word-break: break-word;
+}
+
+.app-attribution {
+  margin: 0;
+  text-align: center;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+/* ==========================================================================
+   Tablet / desktop
+   ========================================================================== */
+
+@media (min-width: 768px) {
+  .app-header {
+    padding: 1rem 2rem;
+    text-align: left;
+  }
+
+  .brand {
+    font-size: 1.1rem;
+  }
+
+  .app-main {
+    padding: 2.5rem 1.5rem;
+  }
+
+  .app-main.has-nav {
+    padding-bottom: calc(var(--nav-height) + 2.5rem);
+  }
+
+  .home h1 {
+    font-size: 1.8rem;
+  }
+
+  .summary-grid {
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .stat-grid {
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1rem;
+  }
+
+  .stat-value {
+    font-size: 2rem;
+  }
+
+  button[type='submit'] {
+    width: auto;
+    align-self: stretch;
+  }
+
+  /* Hover states only make sense on pointer devices */
+  button[type='submit']:hover,
+  .logout-button:hover {
+    background-color: var(--accent-dark);
+  }
+
+  .action-button:hover {
+    border-color: var(--accent);
+    box-shadow: 0 4px 12px rgba(26, 115, 232, 0.15);
+  }
+
+  .secondary-button:hover,
+  .back-button:hover {
+    border-color: var(--accent);
+  }
+
+  .link-button:hover,
+  .password-toggle:hover {
+    color: var(--accent-dark);
+  }
+
+  .nav-tab:hover {
+    color: var(--accent);
+  }
+}

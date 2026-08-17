@@ -1,0 +1,17 @@
+-------------------------------------------------------------------------------
+Test set: za.ac.cput.factory.UserFactoryTest
+-------------------------------------------------------------------------------
+Tests run: 2, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 0.031 s <<< FAILURE! -- in za.ac.cput.factory.UserFactoryTest
+za.ac.cput.factory.UserFactoryTest.buildUserWithFail -- Time elapsed: 0.005 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: expected: <null> but was: <User(userId=12345, name=Thabo Modiba, email=thabo@gmail.com, zoneId=5, registeredAt=2026-07-29T19:13:32.798316, lastLoginAt=null)>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertNull.failNotNull(AssertNull.java:50)
+	at org.junit.jupiter.api.AssertNull.assertNull(AssertNull.java:35)
+	at org.junit.jupiter.api.AssertNull.assertNull(AssertNull.java:30)
+	at org.junit.jupiter.api.Assertions.assertNull(Assertions.java:279)
+	at za.ac.cput.factory.UserFactoryTest.buildUserWithFail(UserFactoryTest.java:24)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1612)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1612)
+
