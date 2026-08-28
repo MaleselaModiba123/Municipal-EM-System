@@ -1,0 +1,13 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "java",
+      "name": "Run EM System (Spring Boot)",
+      "request": "launch",
+      "mainClass": "za.ac.cput.Main",
+      "projectName": "emsystem",
+      "cwd": "${workspaceFolder}/emsystem"
+    }
+  ]
+}

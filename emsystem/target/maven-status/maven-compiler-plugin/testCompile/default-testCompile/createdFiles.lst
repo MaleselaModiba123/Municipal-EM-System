@@ -1,6 +1,7 @@
 za/ac/cput/factory/DateRangeFactoryTest.class
 za/ac/cput/factory/UsageRecordFactoryTest.class
 za/ac/cput/factory/AlertFactoryTest.class
+za/ac/cput/factory/UserFactoryTest.class
+za/ac/cput/repository/UserRepositoryTest.class
 za/ac/cput/factory/ZoneFactoryTest.class
 za/ac/cput/factory/SmartMeterFactoryTest.class
-za/ac/cput/factory/UserFactoryTest.class
