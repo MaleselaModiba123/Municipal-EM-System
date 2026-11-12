@@ -1,0 +1,683 @@
+/* Resident portal: match the restrained municipal workspace. */
+.resident-app {
+  background: #f6f8fa;
+}
+.resident-app .app-header {
+  background: #fff;
+  border-color: #e3e8ee;
+  backdrop-filter: none;
+}
+.resident-app .app-header-inner {
+  min-height: 72px;
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
+}
+.resident-app .brand-mark {
+  width: 32px;
+  height: 36px;
+  border-radius: 7px;
+}
+.resident-app .energy-brand strong {
+  font-size: 0.88rem;
+}
+.resident-app .energy-brand small {
+  font-size: 0.69rem;
+  letter-spacing: 0;
+}
+.resident-app .profile-button {
+  border: 0;
+  background: transparent;
+  border-radius: 6px;
+  color: #71818e;
+}
+.resident-app .profile-button:hover {
+  background: #edf5fc;
+}
+.resident-app .portal-label {
+  color: #748492;
+  font-size: 0.7rem;
+}
+.resident-app .app-main {
+  padding-top: 2rem;
+}
+.resident-app h1 {
+  font-size: 1.6rem;
+  letter-spacing: -0.03em;
+  font-weight: 600;
+}
+.resident-app .page-heading {
+  margin-bottom: 1.5rem;
+}
+.resident-app .page-heading p {
+  color: #74808d;
+  font-size: 0.78rem;
+  margin: 0.35rem 0 0;
+}
+.resident-app .panel {
+  background: #fff;
+  border: 1px solid #e0e6ed;
+  border-radius: 8px;
+  box-shadow: none;
+  padding: 1.2rem;
+}
+.resident-app h2,
+.resident-app .energy-section-heading h2 {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #354656;
+  letter-spacing: -0.015em;
+}
+.resident-app button,
+.resident-app input,
+.resident-app select,
+.resident-app textarea {
+  border-radius: 6px;
+  box-shadow: none;
+}
+.resident-app button {
+  font-weight: 500;
+}
+.resident-app .refresh-button {
+  font-size: 0.72rem;
+  box-shadow: none;
+}
+.resident-app .text-button {
+  min-height: 30px;
+  gap: 0.35rem;
+  padding: 0.2rem 0;
+  font-size: 0.7rem;
+  color: #45789f;
+}
+.resident-app .text-button:hover {
+  background: transparent;
+  text-decoration: underline;
+}
+.resident-app .action-button {
+  background: #eef5fc;
+  border-color: #d2e2ef;
+}
+.resident-app .back-link {
+  color: #697c8c;
+  font-size: 0.68rem;
+  margin-bottom: 0.4rem;
+}
+.resident-app .bottom-nav {
+  background: #fff;
+  box-shadow: none;
+  border-color: #e3e8ee;
+  backdrop-filter: none;
+}
+.resident-app .nav-tab {
+  border-radius: 6px;
+  color: #748391;
+}
+.resident-app .nav-tab.is-active {
+  background: #eaf3fc;
+  color: #28618e;
+}
+.resident-app .nav-icon {
+  width: 18px;
+  height: 18px;
+}
+.resident-app .nav-label {
+  font-weight: 500;
+}
+.resident-summary-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.7rem;
+}
+.resident-summary-heading h2 {
+  margin: 0;
+}
+.resident-period-control {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: #75838f;
+  font-size: 0.68rem;
+  font-weight: 400;
+}
+.resident-period-control select {
+  width: auto;
+  min-height: 34px;
+  padding: 0.4rem 0.7rem;
+  border: 1px solid #e0e6ed;
+  background: #fff;
+  font-size: 0.72rem;
+  color: #526d82;
+}
+.resident-summary {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border: 1px solid #e0e6ed;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #fff;
+  margin-bottom: 1.5rem;
+}
+.resident-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 0.5rem;
+  min-width: 0;
+  padding: 1.1rem 1.25rem;
+  border: 0;
+  border-right: 1px solid #e7ecf1;
+  background: transparent;
+  border-radius: 0 !important;
+  text-align: left;
+}
+.resident-stat:last-child {
+  border-right: 0;
+}
+.resident-stat > span:first-child {
+  color: #657481;
+  font-size: 0.74rem;
+}
+.resident-stat > strong {
+  display: flex;
+  align-items: baseline;
+  gap: 0.3rem;
+  flex-wrap: wrap;
+  font-size: 1.7rem;
+  font-weight: 550;
+  color: #2d4659;
+  line-height: 1.2;
+  letter-spacing: -0.035em;
+  font-variant-numeric: tabular-nums;
+}
+.resident-stat > strong > small {
+  font-size: 0.68rem;
+  color: #718391;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.resident-stat .resident-stat-note {
+  color: #697985;
+  font-size: 0.65rem;
+  font-weight: 400;
+  line-height: 1.5;
+  margin-top: auto;
+}
+button.resident-stat:hover:not(:disabled) {
+  background: #f7fbff;
+  border-color: #e7ecf1;
+}
+.resident-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1.9fr) minmax(265px, 1fr);
+  gap: 1.4rem;
+  align-items: start;
+}
+.resident-workspace > .panel {
+  margin-bottom: 0;
+}
+.resident-aside {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  min-width: 0;
+}
+.resident-aside .panel {
+  margin-bottom: 0;
+}
+.resident-panel-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  margin-bottom: 1rem;
+}
+.resident-panel-heading h2 {
+  margin: 0;
+}
+.resident-app .status-badge {
+  border-radius: 4px;
+  font-size: 0.61rem;
+  font-weight: 500;
+  text-transform: capitalize;
+}
+.resident-meter-number {
+  display: block;
+  font-weight: 550;
+  font-size: 1rem;
+  letter-spacing: 0.01em;
+  color: #46637a;
+  margin: 0.25rem 0 0.7rem;
+}
+.resident-app .detail-row {
+  padding: 0.7rem 0;
+  gap: 0.9rem;
+  border-color: #edf0f4;
+}
+.resident-app .detail-row dt,
+.resident-app .detail-row dd {
+  font-size: 0.71rem;
+  color: #647888;
+}
+.resident-meter-card .detail-list {
+  margin-bottom: 0.3rem;
+}
+.resident-meter-details summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #697e8e;
+  font-size: 0.7rem;
+  cursor: pointer;
+  list-style: none;
+  padding: 0.7rem 0;
+}
+.resident-meter-details summary::-webkit-details-marker {
+  display: none;
+}
+.resident-meter-details[open] summary > .ui-icon {
+  transform: rotate(90deg);
+}
+.resident-meter-details .detail-row {
+  flex-direction: column;
+  gap: 0.25rem;
+}
+.resident-meter-details .detail-row dd {
+  text-align: left;
+}
+.resident-alert-link {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  border: 0;
+  border-bottom: 1px solid #edf0f4;
+  padding: 0.8rem 0;
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  border-radius: 0 !important;
+  font-size: 0.71rem;
+  color: #647888;
+}
+.resident-alert-link:last-child {
+  border-bottom: 0;
+}
+.resident-alert-link > span:nth-child(2) {
+  text-transform: capitalize;
+  flex: 1;
+}
+.resident-alert-link time {
+  color: #748491;
+  font-size: 0.63rem;
+  white-space: nowrap;
+}
+.resident-alert-link > .ui-icon {
+  color: #94a3af;
+}
+.resident-alert-link:hover:not(:disabled) {
+  background: transparent;
+  color: #28618e;
+}
+.resident-alert-marker {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #c5a46e;
+  flex-shrink: 0;
+}
+.resident-alert-marker.is-read {
+  background: #a3b3bf;
+}
+.resident-empty-note {
+  font-size: 0.74rem;
+  color: #71828f;
+  line-height: 1.65;
+  margin-bottom: 0.5rem;
+}
+.resident-link-notice {
+  border-left: 3px solid #a8c9e3;
+  padding: 0.75rem 1rem;
+  background: #edf4fa;
+  border-radius: 0 6px 6px 0;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.4rem;
+}
+.resident-link-notice strong {
+  color: #496d89;
+  font-weight: 550;
+  font-size: 0.78rem;
+}
+.resident-link-notice p {
+  margin: 0.25rem 0 0;
+  color: #667f92;
+  font-size: 0.72rem;
+  line-height: 1.6;
+}
+.resident-link-notice .text-button {
+  margin-left: auto;
+  white-space: nowrap;
+}
+.resident-app .energy-section-heading {
+  margin-bottom: 1rem;
+}
+.resident-app .segmented-control {
+  padding: 0;
+  gap: 0.8rem;
+  background: transparent;
+  border-radius: 0;
+}
+.resident-app .segmented-control button {
+  border-radius: 0;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  padding: 0.3rem 0;
+  min-height: 32px;
+  color: #748491;
+  font-size: 0.7rem;
+  font-weight: 400;
+}
+.resident-app .segmented-control button.selected {
+  color: #2e6c9a;
+  background: transparent;
+  border-color: #8abadd;
+  box-shadow: none;
+  font-weight: 500;
+}
+.resident-app .segmented-control button:hover:not(:disabled) {
+  background: transparent;
+  color: #2e6c9a;
+}
+.resident-app .chart-summary {
+  align-items: baseline;
+  padding-top: 0.3rem;
+  margin-bottom: 1rem;
+}
+.resident-app .chart-summary strong {
+  font-size: 1.4rem;
+  font-weight: 500;
+  color: #3b739d;
+  letter-spacing: -0.025em;
+}
+.resident-app .chart-summary span {
+  color: #70818e;
+}
+.resident-app .chart-line {
+  stroke-width: 2;
+  stroke: #6c9fc5;
+}
+.resident-app .chart-dot {
+  stroke: #6c9fc5;
+}
+.resident-app .chart-grid-line {
+  stroke: #e7edf2;
+}
+.resident-app .chart-selection-line {
+  stroke: #9abdd580;
+}
+.resident-app .chart-axis {
+  fill: #718491;
+}
+.resident-app .chart-footnote {
+  color: #6b7d8b;
+  font-size: 0.67rem;
+}
+.resident-app .chart-empty {
+  padding: 3.5rem 1rem;
+  min-height: 215px;
+  background: transparent;
+}
+.resident-app .chart-empty h3 {
+  font-size: 0.83rem;
+  font-weight: 500;
+  color: #617a8c;
+}
+.resident-app .chart-empty p {
+  font-size: 0.73rem;
+  color: #718491;
+}
+.resident-report-period {
+  font-size: 0.73rem;
+  color: #6b7e8d;
+}
+.resident-date-filter {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  border: 1px solid #e0e6ed;
+  padding: 1rem;
+  background: #fff;
+  border-radius: 8px;
+  margin-bottom: 1.2rem;
+}
+.resident-date-filter label {
+  font-size: 0.71rem;
+  color: #6b7c8a;
+  font-weight: 500;
+}
+.resident-date-filter input {
+  margin-top: 0.4rem;
+  padding: 0.6rem;
+  min-height: 40px;
+  font-size: 0.78rem;
+}
+.resident-date-filter .button-row,
+.resident-date-filter .form-error {
+  grid-column: 1 / -1;
+}
+.resident-date-filter button {
+  min-height: 34px;
+  padding: 0.5rem 0.7rem;
+  font-size: 0.71rem;
+}
+.resident-unit-label {
+  color: #738591;
+  font-size: 0.72rem;
+}
+.resident-app .month-toggle {
+  min-height: 58px;
+  font-size: 0.79rem;
+}
+.resident-app .month-toggle strong {
+  color: #607d92;
+  font-weight: 500;
+  font-size: 0.86rem;
+}
+.resident-app .month-detail {
+  animation: none;
+}
+.resident-app .history-disclosure > summary {
+  font-size: 0.85rem;
+  color: #526f84;
+}
+.resident-app .history-disclosure > summary > span:last-child {
+  font-size: 0.69rem;
+  color: #718491;
+}
+.resident-app .count-chip {
+  color: #6d8090;
+  background: transparent;
+  padding: 0;
+  font-size: 0.69rem;
+}
+.resident-app .resident-alert {
+  display: block;
+}
+.resident-app .resident-alert h2 {
+  text-transform: capitalize;
+  font-size: 0.85rem;
+  letter-spacing: 0;
+}
+.resident-app .resident-alert p {
+  font-size: 0.78rem;
+  color: #637b8d;
+  line-height: 1.7;
+}
+.resident-app .resident-alert .action-button {
+  font-size: 0.72rem;
+  min-height: 34px;
+  padding: 0.5rem 0.7rem;
+}
+.resident-app .review-feedback {
+  background: #f7f9fc;
+  border-radius: 0;
+  border-color: #c1d6e6;
+}
+.resident-app .notification-meta {
+  font-size: 0.68rem;
+  color: #718391;
+}
+.resident-app .account-identity {
+  background: transparent;
+  padding: 0 0 1rem;
+  margin: 0 0 1.4rem;
+  border: 0;
+  border-bottom: 1px solid #e1e7ee;
+  border-radius: 0;
+}
+.resident-app .account-identity strong {
+  font-size: 0.88rem;
+  font-weight: 550;
+}
+.resident-app .account-identity > div > span,
+.resident-app .account-identity small {
+  font-size: 0.72rem;
+  color: #6b7e8e;
+}
+.resident-app .account-form label {
+  font-size: 0.74rem;
+  color: #5e7586;
+}
+.resident-app .account-form input {
+  min-height: 42px;
+  padding: 0.65rem 0.75rem;
+  background: #fcfdff;
+  font-size: 0.83rem;
+}
+.resident-app .form-divider {
+  font-size: 0.78rem;
+  border-color: #e3e9ef;
+  color: #5d7485;
+}
+.resident-app .assigned-meter-label {
+  margin-top: 0.25rem;
+}
+.resident-app .account-form button[type='submit'],
+.resident-app .logout-button {
+  font-size: 0.76rem;
+  min-height: 38px;
+}
+.resident-app .request-status-row {
+  border-color: #edf0f4;
+}
+.resident-app .meter-requests > h3 {
+  font-size: 0.79rem;
+  font-weight: 550;
+  color: #5c7487;
+  margin-top: 1.4rem;
+}
+.resident-app .account-meter .chart-footnote {
+  margin-top: 0.7rem;
+}
+@media (max-width: 1000px) {
+  .resident-workspace {
+    grid-template-columns: minmax(0, 1.5fr) minmax(240px, 1fr);
+    gap: 1rem;
+  }
+  .resident-stat {
+    padding: 1rem;
+  }
+}
+@media (max-width: 800px) {
+  .resident-workspace {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .resident-aside {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: 1rem;
+  }
+  .resident-app .app-main {
+    padding-top: 1.4rem;
+  }
+  .resident-app .app-header-inner {
+    min-height: 65px;
+  }
+}
+@media (max-width: 540px) {
+  .resident-app .app-main {
+    padding: 1.3rem 1rem calc(90px + env(safe-area-inset-bottom));
+  }
+  .resident-app .app-header-inner {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+  .resident-app h1 {
+    font-size: 1.4rem;
+  }
+  .resident-summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-bottom: 1.1rem;
+  }
+  .resident-stat {
+    padding: 0.9rem;
+  }
+  .resident-stat:nth-child(2) {
+    border-right: 0;
+  }
+  .resident-stat:nth-child(-n + 2) {
+    border-bottom: 1px solid #e7ecf1;
+  }
+  .resident-stat > strong {
+    font-size: 1.45rem;
+  }
+  .resident-stat > span:first-child {
+    font-size: 0.72rem;
+  }
+  .resident-stat > strong > small,
+  .resident-stat .resident-stat-note {
+    font-size: 0.62rem;
+  }
+  .resident-aside {
+    display: flex;
+    align-items: stretch;
+  }
+  .resident-app .panel {
+    padding: 1rem;
+  }
+  .resident-panel-heading {
+    margin-bottom: 0.8rem;
+  }
+  .resident-link-notice {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  .resident-link-notice .text-button {
+    margin-left: 0;
+  }
+  .resident-period-control {
+    gap: 0.4rem;
+  }
+  .resident-period-control select {
+    font-size: 0.68rem;
+    padding-left: 0.5rem;
+    padding-right: 0.5rem;
+  }
+  .resident-app .alerts-toolbar {
+    gap: 0.7rem;
+  }
+  .resident-app .alerts-toolbar .segmented-control {
+    gap: 0.8rem;
+  }
+}
+
+@media (max-width: 540px) {
+  .resident-app .account-form input,
+  .resident-date-filter input {
+    font-size: 16px;
+  }
+}

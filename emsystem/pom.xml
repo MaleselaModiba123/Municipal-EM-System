@@ -18,13 +18,17 @@
     <description>Municipal Electricity Monitoring System</description>
 
     <properties>
-        
         <java.version>21</java.version>
-        
         <lombok.version>1.18.46</lombok.version>
     </properties>
 
     <dependencies>
+
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-actuator</artifactId>
+        </dependency>
+
         <!-- Spring Boot Web -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
@@ -57,16 +61,6 @@
             <optional>true</optional>
         </dependency>
 
-        <!--
-            BCrypt password hashing only. This is deliberately NOT
-            spring-boot-starter-security, which would auto-configure web security
-            and lock every endpoint behind a login form.
-        -->
-        <dependency>
-            <groupId>org.springframework.security</groupId>
-            <artifactId>spring-security-crypto</artifactId>
-        </dependency>
-
         <!-- Testing -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
@@ -74,13 +68,30 @@
             <scope>test</scope>
         </dependency>
 
-        <!-- H2 is used by the repository tests (@DataJpaTest) -->
+        <!-- H2 supports isolated tests and the explicit demo profile. -->
         <dependency>
             <groupId>com.h2database</groupId>
             <artifactId>h2</artifactId>
-            <scope>test</scope>
+            <scope>runtime</scope>
         </dependency>
 
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-security</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.security</groupId>
+            <artifactId>spring-security-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.flywaydb</groupId>
+            <artifactId>flyway-core</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.flywaydb</groupId>
+            <artifactId>flyway-mysql</artifactId>
+        </dependency>
     </dependencies>
 
     <build>

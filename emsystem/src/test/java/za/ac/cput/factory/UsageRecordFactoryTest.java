@@ -16,14 +16,14 @@ class UsageRecordFactoryTest {
 
     @Test
     void buildUsageRecord() {
-        UsageRecord usageRecord = UsageRecordFactory.buildUsageRecord(1, 10, PERIOD, 450.75);
+        UsageRecord usageRecord = UsageRecordFactory.buildUsageRecord("9001015800001", 10, PERIOD, 450.75);
         assertNotNull(usageRecord);
         System.out.println(usageRecord.toString());
     }
 
     @Test
     void buildUsageRecordWithFail() {
-        UsageRecord usageRecord = UsageRecordFactory.buildUsageRecord(1, 10, null, -5.0);
+        UsageRecord usageRecord = UsageRecordFactory.buildUsageRecord("9001015800001", 10, null, -5.0);
         assertNull(usageRecord);
     }
 }

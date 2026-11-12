@@ -1,14 +1,18 @@
 import { useState } from 'react'
 import PasswordInput from '../components/PasswordInput.jsx'
-import { validateUserId, validatePassword } from '../utils/validation.js'
+import { login } from '../services/UserService.js'
+import { validateUserId, validatePassword } from '../lib/validation.js'
 
 function Login({ onLogin, onSwitchToRegister }) {
   const [userId, setUserId] = useState('')
   const [password, setPassword] = useState('')
   const [errors, setErrors] = useState({})
+  const [submitError, setSubmitError] = useState('')
+  const [submitting, setSubmitting] = useState(false)
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault()
+    setSubmitError('')
 
     const nextErrors = {
       userId: validateUserId(userId),
@@ -18,8 +22,16 @@ function Login({ onLogin, onSwitchToRegister }) {
 
     if (nextErrors.userId || nextErrors.password) return
 
-    console.log('Login attempt:', { userId, password })
-    onLogin({ userId })
+    setSubmitting(true)
+    try {
+      const user = await login(userId, password)
+      onLogin(user)
+    } catch (err) {
+      // The backend answers 401 for bad credentials
+      setSubmitError(err.status === 401 ? 'Incorrect User ID or password.' : err.message)
+    } finally {
+      setSubmitting(false)
+    }
   }
 
   return (
@@ -48,7 +60,11 @@ function Login({ onLogin, onSwitchToRegister }) {
       />
       {errors.password && <span className="field-error">{errors.password}</span>}
 
-      <button type="submit">Login</button>
+      <button type="submit" disabled={submitting}>
+        {submitting ? 'Signing in…' : 'Login'}
+      </button>
+
+      {submitError && <p className="form-error">{submitError}</p>}
 
       <p className="switch-link">
         Don&apos;t have an account?{' '}

@@ -1,54 +1,46 @@
-function Account({ user, onLogout }) {
-  const handleSelectMeter = () => {
-    // TODO: navigate to the meter selection page
-    console.log('Select meter clicked')
+import { useState } from 'react'
+import { updateProfile, claimMeter } from '../services/api.js'
+import useDashboard from '../hooks/useDashboard.js'
+import DataState from '../components/DataState.jsx'
+import { RefreshButton, SectionHeading } from '../components/energy/EnergyUI.jsx'
+import Icon from '../components/energy/Icon.jsx'
+import EnergyScene from '../components/energy/EnergyScene.jsx'
+
+export default function Account({ user, onUpdate, onLogout }) {
+  const [profile, setProfile] = useState({ name: user.name, email: user.email, password: '', address: { streetNumber: '', streetName: '', suburb: '', city: '', postalCode: '', ...user.address } })
+  const [meterNumber, setMeterNumber] = useState('')
+  const [busy, setBusy] = useState(false)
+  const [message, setMessage] = useState('')
+  const [actionError, setActionError] = useState('')
+  const { data, error, loading, refresh } = useDashboard()
+  const execute = async (event, action, success) => {
+    event.preventDefault(); setBusy(true); setMessage(''); setActionError('')
+    try { await action(); setMessage(success); refresh() } catch (err) { setActionError(err.message) } finally { setBusy(false) }
   }
-
-  return (
-    <div className="dashboard">
-      <div className="dashboard-head">
-        <h1>Account</h1>
-      </div>
-
-      <div className="panel">
-        <h2>Profile</h2>
-        <dl className="detail-list">
-          <div className="detail-row">
-            <dt>Name</dt>
-            <dd>{user?.name || '—'}</dd>
-          </div>
-          <div className="detail-row">
-            <dt>User ID</dt>
-            <dd>{user?.userId || '—'}</dd>
-          </div>
-          <div className="detail-row">
-            <dt>Email</dt>
-            <dd>{user?.email || '—'}</dd>
-          </div>
-          <div className="detail-row">
-            <dt>Zone ID</dt>
-            <dd>{user?.zoneId || '—'}</dd>
-          </div>
-        </dl>
-      </div>
-
-      <div className="panel">
-        <h2>Settings</h2>
-        <button type="button" className="action-button full-width" onClick={handleSelectMeter}>
-          Select Meter
-        </button>
-        <button type="button" className="logout-button full-width" onClick={onLogout}>
-          Logout
-        </button>
-      </div>
-
-      <p className="app-attribution">
-        City of Cape Town · Municipal Electricity Monitoring System
-        <br />
-        &copy; {new Date().getFullYear()} All rights reserved
-      </p>
-    </div>
-  )
+  const initials = user.name.split(' ').filter(Boolean).slice(0, 2).map(word => word[0]).join('')
+  return <div className="dashboard energy-dashboard account-page"><div className="page-heading"><div><p className="eyebrow">Made for your household</p><h1>Your account<span className="heading-dot">.</span></h1><p className="page-description">Your profile, your home, your connection.</p></div><RefreshButton onClick={refresh} busy={loading} /></div>
+    {message && <p className="success-message" role="status"><Icon name="check" size={17} />{message}</p>}{actionError && <p className="form-error" role="alert">{actionError}</p>}
+    <section className="account-identity"><span className="account-avatar" aria-hidden="true">{initials}</span><div><strong>{user.name}</strong><span>{user.email}</span><small>User ID {user.userId} · Area {user.zoneId}</small></div><span className="status-pill"><span /> Resident</span></section>
+    <div className="account-grid"><form className="panel account-form" onSubmit={event => execute(event, async () => {
+      const updated = await updateProfile(profile); onUpdate(updated); setProfile({ ...profile, password: '' })
+    }, 'Your profile has been saved.')}>
+      <SectionHeading eyebrow="Personal details" title="Your profile">
+        <Icon name="user" /></SectionHeading>
+        <label>Name<input required value={profile.name} onChange={e => setProfile({ ...profile, name: e.target.value })} autoComplete="name" />
+        </label><label>Email<input type="email" required value={profile.email} onChange={e => setProfile({ ...profile, email: e.target.value })} autoComplete="email" /></label>
+      <h3 className="form-divider">Household address</h3>
+      <div className="address-fields">{Object.entries({ streetNumber: 'Street number', streetName: 'Street name', suburb: 'Suburb', city: 'City', postalCode: 'Postal code' }).map(([key, label]) => <label key={key}>{label}<input required pattern={key === 'postalCode' ? '[0-9]{4}' : undefined} value={profile.address[key]} onChange={e => setProfile({ ...profile, address: { ...profile.address, [key]: e.target.value } })} />
+      </label>)}</div>
+      <h3 className="form-divider">Account security</h3>
+      <label>New password (optional)<input type="password" autoComplete="new-password" minLength={8} value={profile.password} onChange={e => setProfile({ ...profile, password: e.target.value })} />
+      </label><p className="field-hint">Leave blank to keep your current password.</p><button type="submit" disabled={busy}>{busy ? 'Saving…' : 'Save profile'}</button>
+    </form><div><section className="panel account-meter"><SectionHeading eyebrow="Your connection" title="Household meter"><Icon name="meter" /></SectionHeading><DataState loading={loading && !data} error={error} onRetry={refresh} />
+      {data?.meter ? <><EnergyScene /><div className="assigned-meter-label"><span className="status-pill"><span /> {data.meter.status}</span><strong>{data.meter.meterNumber}</strong></div><p className="property-reference">{data.meter.houseId}</p>
+      <p className="chart-footnote">Contact the municipality to release your assignment before changing meters.</p></> : data && !data.meterRequests?.some(r => r.status === 'PENDING') && <form className="account-form" onSubmit={e => execute(e, () => claimMeter(meterNumber.trim().toUpperCase()), 'Request submitted. Your municipality will review your meter link.')}>
+        <div className="meter-request-prompt"><Icon name="meter" size={30} /><p>Link your home to a provisioned smart meter.</p></div>
+        <label>Provisioned meter number<input required value={meterNumber} onChange={e => setMeterNumber(e.target.value)} placeholder="e.g. CT-0001001" /></label><button type="submit" disabled={busy}>Request meter link</button></form>}
+      {data?.meterRequests?.length > 0 && <div className="meter-requests"><h3>Meter-link requests</h3>{data.meterRequests.map(item => <article className="request-status-row" key={item.requestId}><div><Icon name={item.status === 'APPROVED' ? 'check' : 'clock'} size={16} /><strong>{item.meterNumber}</strong><span className={`status-badge ${item.status === 'APPROVED' ? 'status-active' : 'status-pending'}`}>{item.status}</span>
+      </div>{item.status === 'PENDING' && <p>Your municipality is reviewing this request. Your meter will appear here once approved.</p>}{item.reviewNote && <p>Municipal review: {item.reviewNote}</p>}</article>)}<button type="button" className="text-button" onClick={refresh}>Refresh request status <Icon name="refresh" size={14} /></button></div>}
+    </section><section className="panel privacy-card"><Icon name="shield" size={23} /><div><strong>A connection you control</strong><p>Your usage and account details are only available to you and authorized municipal staff.</p></div></section><button className="logout-button full-width" disabled={busy} onClick={onLogout}><Icon name="logout" size={16} /> Sign out</button></div></div>
+  </div>
 }
-
-export default Account

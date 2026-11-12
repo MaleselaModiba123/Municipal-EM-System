@@ -1,0 +1,37 @@
+CREATE TABLE zones (
+ zone_id INTEGER AUTO_INCREMENT PRIMARY KEY,
+ district VARCHAR(255) NOT NULL,
+ area VARCHAR(255) NOT NULL
+);
+CREATE TABLE users (
+ user_id VARCHAR(13) PRIMARY KEY,
+ name VARCHAR(255) NOT NULL,
+ email VARCHAR(255) NOT NULL UNIQUE,
+ password VARCHAR(255) NOT NULL,
+ zone_id INTEGER NOT NULL,
+ street_number VARCHAR(255), street_name VARCHAR(255), suburb VARCHAR(255),
+ city VARCHAR(255), postal_code VARCHAR(255),
+ registered_at TIMESTAMP(6), last_login_at TIMESTAMP(6)
+);
+CREATE TABLE smart_meters (
+ meter_id INTEGER AUTO_INCREMENT PRIMARY KEY,
+ meter_number VARCHAR(255) NOT NULL UNIQUE,
+ zone_id INTEGER NOT NULL,
+ house_id VARCHAR(255) NOT NULL UNIQUE,
+ user_id VARCHAR(13) UNIQUE,
+ last_reading_kwh DOUBLE NOT NULL DEFAULT 0,
+ last_reading_at TIMESTAMP(6)
+);
+CREATE TABLE usage_records (
+ usage_id INTEGER AUTO_INCREMENT PRIMARY KEY,
+ user_id INTEGER NOT NULL,
+ meter_id INTEGER NOT NULL,
+ period_start DATE, period_end DATE,
+ usage_kwh DOUBLE NOT NULL
+);
+CREATE TABLE alerts (
+ alert_id INTEGER AUTO_INCREMENT PRIMARY KEY,
+ type VARCHAR(255) NOT NULL,
+ message VARCHAR(255) NOT NULL,
+ timestamp TIMESTAMP(6) NOT NULL
+);

@@ -1,0 +1,57 @@
+sequenceDiagram
+    autonumber
+    participant R as Resident portal
+    participant M as Municipal portal / ADMIN tooling
+    participant A as Secured Spring MVC API
+    participant S as Transactional services
+    participant D as MySQL
+    Note over R,D: Existing INACTIVE, unassigned meter and matching area. Staff already signed in as ADMIN.
+    rect rgb(235,245,255)
+        Note over R,D: 1. Registration and pending request
+        R->>A: GET /auth/csrf
+        A-->>R: CSRF token and session cookie
+        R->>A: POST /users/register?meterNumber=... + CSRF
+        A->>S: UserService.registerWithMeter()
+        S->>D: Lock meter and validate availability / area
+        S->>D: Save BCrypt account, PENDING request and audit (one transaction)
+        D-->>S: Commit
+        S-->>A: New RESIDENT
+        A-->>R: Rotate / establish authenticated session; pending request
+        Note over R,D: Meter remains INACTIVE. Registration does not grant ownership.
+    end
+    rect rgb(243,247,252)
+        Note over R,D: 2. Municipal approval and activation
+        M->>A: GET /api/municipal/requests?status=PENDING
+        A->>S: Query pending requests
+        S->>D: Read request, resident and meter details
+        D-->>S: Pending queue
+        S-->>A: Request views
+        A-->>M: Review queue
+        M->>A: POST /api/municipal/requests/{id}/approve + CSRF + reason
+        A->>S: MeterLinkService.review() / SmartMeterService.assignToUser()
+        S->>D: Lock request and meter; recheck pending, status, area and ownership
+        S->>D: Save resident assignment, ACTIVE meter, APPROVED request and audit
+        D-->>S: Atomic commit
+        S-->>A: Approved request
+        A-->>M: Approval successful
+        Note over R,D: Rejection leaves the meter INACTIVE. Faulty / retired meters cannot be assigned.
+    end
+    rect rgb(235,245,255)
+        Note over R,D: 3. Manual readings and consumption monitoring
+        M->>A: POST /admin/readings + CSRF (ADMIN)
+        A->>S: ReadingService.record(meterId, cumulativeKwh, timestamp)
+        S->>D: Lock ACTIVE meter and read previous reading
+        D-->>S: Counter, owner and assignment generation
+        Note over S,D: First reading is a baseline. Later dates with the same assignment produce interval usage.
+        S->>D: Save reading, latest counter, optional usage / HIGH_USAGE alert, and audit
+        D-->>S: Atomic commit
+        S-->>A: Updated meter
+        A-->>M: Reading accepted
+        R->>A: GET /api/resident/dashboard
+        A->>S: Fetch history for session resident
+        S->>D: Read resident meter, usage, readings, requests and alerts
+        D-->>S: Scoped records
+        S-->>A: Dashboard data
+        A-->>R: Display consumption and alerts
+    end
+    Note over R,D: Invalid or conflicting writes roll back. Current ingestion allows one reading per meter per day. No live IoT or trained AI yet.

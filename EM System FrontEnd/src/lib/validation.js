@@ -22,6 +22,13 @@ export function validateEmail(email) {
   return ''
 }
 
+// South African postal codes are four digits
+export function validatePostalCode(postalCode) {
+  if (!postalCode) return 'Postal code is required.'
+  if (!/^\d{4}$/.test(postalCode)) return 'Postal code must be 4 digits.'
+  return ''
+}
+
 export function validateRequired(value, label) {
   if (!value || !value.trim()) return `${label} is required.`
   return ''

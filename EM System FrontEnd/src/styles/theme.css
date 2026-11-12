@@ -1,0 +1,532 @@
+/* Light-blue refinement: familiar portal structure with restrained energy accents. */
+:root {
+  --accent: #4c9cdb;
+  --accent-dark: #235a8c;
+  --text: #263c52;
+  --text-muted: #637d94;
+  --border: #dce7f2;
+  --card-radius: 16px;
+  --shadow: 0 4px 18px #31587908;
+  background: #f3f7fc;
+  color: var(--text);
+}
+body {
+  background: #f3f7fc;
+}
+h1 {
+  letter-spacing: -0.025em;
+  font-weight: 650;
+}
+h2 {
+  letter-spacing: -0.015em;
+}
+.brand-mark {
+  background: #e3f1ff;
+  color: #397eb8;
+  border-radius: 11px;
+}
+.heading-dot,
+.brand-dot {
+  color: #5ba5dd;
+}
+.page-description {
+  color: #657f96;
+}
+.eyebrow {
+  color: #607d98;
+  letter-spacing: 0.1em;
+}
+.panel,
+.request-card {
+  border-radius: 16px;
+  border-color: #dfe8f1;
+  box-shadow: var(--shadow);
+}
+.energy-metric {
+  border-radius: 16px;
+  padding: 1.15rem;
+}
+.energy-metric::after {
+  height: 3px;
+  left: 0;
+  right: 0;
+  border-radius: 0;
+}
+.metric-number {
+  color: #244968;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+}
+.tone-blue,
+.tone-green {
+  --metric-color: #62a9e0;
+  --metric-tint: #eaf4ff;
+}
+.tone-teal {
+  --metric-color: #67b9df;
+  --metric-tint: #edf8fd;
+}
+.tone-violet {
+  --metric-color: #899ed5;
+  --metric-tint: #f0f3fb;
+}
+button[type='submit'],
+.logout-button {
+  background: #dcedff;
+  color: #1e5381;
+  border: 1px solid #a9cdef;
+  box-shadow: none;
+  font-weight: 600;
+}
+button[type='submit']:hover:not(:disabled),
+.logout-button:hover:not(:disabled) {
+  background: #c7e3ff;
+  color: #153f66;
+  border-color: #8abde6;
+  box-shadow: 0 3px 10px #3186c616;
+}
+button:hover:not(:disabled) {
+  background: #edf5ff;
+  border-color: #b8d4ec;
+}
+.action-button {
+  background: #edf6ff;
+  border-color: #c9dff1;
+  color: #27618f;
+}
+.segmented-control {
+  background: #eaf1f9;
+  border-radius: 10px;
+}
+.segmented-control button.selected {
+  background: #fff;
+  color: #255e8d;
+  box-shadow: 0 2px 6px #3659780c;
+}
+.segmented-control button:hover:not(:disabled) {
+  background: #f6faff;
+}
+.chart-line {
+  stroke: #4b99d5;
+}
+.chart-dot {
+  stroke: #4b99d5;
+}
+.chart-grid-line {
+  stroke: #dce7f1;
+}
+.chart-selection-line {
+  stroke: #68a8d95c;
+}
+.legend-swatch {
+  border-radius: 2px;
+}
+.distribution-center strong {
+  color: #2d5474;
+}
+.distribution-legend button.selected {
+  background: #edf6ff;
+  border-color: #c9e0f4;
+}
+.status-pill {
+  color: #2c6e9c;
+  background: #eaf4ff;
+}
+.status-pill > span,
+.workspace-badge > span,
+.status-dot {
+  background: #69ace0;
+}
+.status-pill.neutral {
+  color: #997b43;
+  background: #fff6e5;
+}
+.status-pill.neutral > span {
+  background: #c29a51;
+}
+.status-active {
+  color: #3e7754;
+  background: #eaf5ee;
+}
+.unit-tag,
+.count-chip {
+  background: #edf5fd;
+  color: #537694;
+}
+.resident-overview-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.8fr) minmax(265px, 1fr);
+  gap: 1.25rem;
+  align-items: stretch;
+}
+.resident-secondary-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+  gap: 1.25rem;
+  align-items: stretch;
+}
+.meter-summary-card {
+  background: linear-gradient(135deg, #e8f3ff, #f7fbff);
+  border-color: #cce0f2;
+  display: flex;
+  flex-direction: column;
+}
+.meter-summary-card .status-pill {
+  align-self: flex-start;
+  background: #fff;
+  margin-top: 0.2rem;
+}
+.meter-summary-number {
+  font-size: 1.25rem;
+  font-weight: 650;
+  color: #2b587d;
+  margin: 1.1rem 0 0.6rem;
+  letter-spacing: -0.02em;
+}
+.meter-summary-card .detail-list {
+  margin-bottom: 0.8rem;
+}
+.meter-summary-card .detail-row {
+  padding: 0.7rem 0;
+  border-color: #d4e4f2;
+}
+.meter-summary-card .action-button {
+  display: flex;
+  margin-top: auto;
+}
+.interval-share {
+  margin-bottom: 1.3rem;
+  font-size: 0.73rem;
+  color: #5f7f9b;
+}
+.interval-share strong {
+  color: #2c6593;
+}
+.interval-share-track {
+  display: block;
+  height: 6px;
+  border-radius: 6px;
+  background: #dbeaf7;
+  margin-top: 0.55rem;
+  overflow: hidden;
+}
+.interval-share-track > span {
+  display: block;
+  height: 100%;
+  background: #76b4e7;
+  border-radius: 6px;
+  transition: width 0.6s ease;
+}
+.alert-summary-numbers {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.2rem;
+  margin: 1.2rem 0;
+}
+.alert-summary-numbers strong {
+  font-size: 2.3rem;
+  font-weight: 550;
+  color: #3d7faf;
+  display: block;
+  line-height: 1.3;
+}
+.alert-summary-numbers span {
+  display: block;
+  font-size: 0.76rem;
+  color: #68839a;
+}
+.resident-secondary-grid .distribution-content {
+  flex-direction: row;
+  gap: 1rem;
+}
+.resident-secondary-grid .distribution-visual {
+  max-width: 180px;
+}
+.resident-secondary-grid .distribution-legend {
+  flex: 1;
+}
+.usage-summary-grid {
+  margin-bottom: 1.4rem;
+}
+.gauge-track {
+  stroke: #dceaf6;
+  stroke-width: 6;
+}
+.gauge-progress {
+  stroke-width: 6;
+}
+.gauge-value,
+.gauge-value strong {
+  color: #285c86;
+}
+.gauge-value > span,
+.gauge-value small,
+.gauge-note {
+  color: #607f9a;
+}
+.assignment-summary-card {
+  text-align: center;
+  margin-bottom: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+}
+.assignment-summary-card .energy-gauge {
+  max-width: 205px;
+}
+.assignment-summary-card .gauge-value strong {
+  font-size: 2.6rem;
+}
+.assignment-summary-card .gauge-value small {
+  margin-top: 0.45rem;
+}
+.assignment-summary-card .gauge-note {
+  font-size: 0.73rem;
+}
+.assignment-summary-card .text-button {
+  align-self: center;
+}
+.municipal-summary-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(250px, 1fr);
+  gap: 1.25rem;
+  margin-bottom: 1.5rem;
+}
+.municipal-report-card {
+  padding: 1.6rem 1.8rem;
+  border-radius: 16px;
+  background: linear-gradient(120deg, #deefff, #f3f9ff);
+  border: 1px solid #c6dff4;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+}
+.municipal-report-card h2 {
+  color: #315f84;
+  font-size: 1.15rem;
+}
+.municipal-consumption-value {
+  display: block;
+  color: #2f6c9b;
+  font-size: 3rem;
+  font-weight: 550;
+  letter-spacing: -0.05em;
+  line-height: 1.3;
+}
+.municipal-consumption-value small {
+  font-size: 1rem;
+  font-weight: 400;
+  color: #638eaf;
+  letter-spacing: 0;
+}
+.municipal-report-card > p {
+  color: #597c99;
+  font-size: 0.8rem;
+  margin: 0.6rem 0 0.9rem;
+}
+.report-card-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.1rem;
+  color: #5d7f9b;
+  margin-bottom: 1.25rem;
+  font-size: 0.76rem;
+}
+.report-card-facts > span {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.municipal-report-card .button-row > button {
+  background: #fff;
+  border-color: #bfdaef;
+  color: #30668f;
+}
+.municipal-report-card .button-row > button:hover {
+  background: #eaf4ff;
+}
+.municipal-shell {
+  background: #f3f7fc;
+}
+.municipal-sidebar {
+  background: #193e61;
+  border-right: 0;
+}
+.sidebar-label {
+  color: #9bbcd7;
+}
+.municipal-sidebar nav a {
+  color: #c0d5e8;
+  border-radius: 10px;
+}
+.municipal-sidebar nav a[aria-current='page'] {
+  background: #dceeff;
+  color: #235780;
+}
+.municipal-sidebar nav a:hover {
+  background: #2b5276;
+  color: #fff;
+}
+.municipal-sidebar nav a[aria-current='page']:hover {
+  background: #cce5fd;
+  color: #19466e;
+}
+.nav-active-dot {
+  background: #6ca9d9;
+}
+.sidebar-support {
+  background: #244e73;
+  border-radius: 12px;
+}
+.sidebar-support-icon {
+  background: #37688f;
+  color: #bedcf5;
+  border-radius: 9px;
+}
+.sidebar-support strong {
+  color: #d5e8f8;
+}
+.sidebar-support p,
+.sidebar-support > span:last-child,
+.sidebar-note {
+  color: #b4cde1;
+}
+.staff-avatar {
+  background: #e5f0fc;
+  color: #527b9f;
+}
+.workspace-badge {
+  background: #edf6ff;
+  color: #47789f;
+}
+.bottom-nav {
+  left: 0;
+  right: 0;
+  bottom: 0;
+  transform: none;
+  width: 100%;
+  height: calc(70px + env(safe-area-inset-bottom));
+  border-radius: 0;
+  border: 0;
+  border-top: 1px solid #dce6f0;
+  padding: 7px max(12px, calc((100vw - 540px) / 2));
+  padding-bottom: calc(7px + env(safe-area-inset-bottom));
+  background: #ffffffed;
+  box-shadow: 0 -3px 18px #2d567209;
+}
+.nav-tab {
+  border-radius: 10px;
+  color: #6c859d;
+}
+.nav-tab.is-active {
+  background: #eaf4ff;
+  color: #2d75ad;
+}
+.nav-tab:hover:not(:disabled) {
+  background: #eef6ff;
+}
+.auth-app {
+  background: radial-gradient(ellipse at 30% 20%, #e0efff, transparent 65%), #f4f8fd;
+}
+.auth-form {
+  border-radius: 18px;
+  border-color: #dce7f2;
+}
+.auth-form input,
+.auth-form select {
+  background: #f8fbff;
+}
+.account-identity {
+  background: #eaf4ff;
+  border-color: #d1e4f5;
+  border-radius: 16px;
+}
+.account-avatar {
+  background: #d3e8fb;
+  color: #3c6e98;
+  border-radius: 13px;
+}
+.privacy-card,
+.reading-attention {
+  background: #edf5ff;
+  border-color: #d5e6f5;
+}
+.area-progress-track > span {
+  background: linear-gradient(90deg, #aad3f4, #559fda);
+}
+.data-loader {
+  border-color: #e0edf8;
+  border-top-color: #579bd0;
+}
+@media (max-width: 1050px) {
+  .resident-overview-grid {
+    grid-template-columns: minmax(0, 1.5fr) minmax(235px, 1fr);
+  }
+  .resident-secondary-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .resident-secondary-grid .distribution-content {
+    flex-direction: column;
+  }
+}
+@media (max-width: 800px) {
+  .municipal-sidebar {
+    background: #193e61;
+    border-bottom: 0;
+  }
+  .municipal-summary-grid {
+    grid-template-columns: minmax(0, 1.4fr) minmax(230px, 1fr);
+  }
+  .resident-overview-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .resident-secondary-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .meter-summary-card {
+    display: block;
+  }
+  .meter-summary-card .action-button {
+    margin-top: 0.8rem;
+  }
+}
+@media (max-width: 540px) {
+  .resident-secondary-grid,
+  .municipal-summary-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .resident-secondary-grid .distribution-content {
+    flex-direction: row;
+  }
+  .resident-secondary-grid .distribution-visual {
+    max-width: 160px;
+  }
+  .resident-secondary-grid .distribution-legend {
+    flex: 1;
+  }
+  .municipal-report-card {
+    padding: 1.3rem;
+  }
+  .municipal-consumption-value {
+    font-size: 2.6rem;
+  }
+  .meter-summary-card,
+  .panel,
+  .request-card {
+    border-radius: 15px;
+  }
+  .energy-metric {
+    border-radius: 14px;
+  }
+  .monthly-panel .month-toggle {
+    min-height: 65px;
+  }
+}
+
+.status-inactive {
+  background: #edf1f5;
+  color: #526476;
+  border: 1px solid #cbd5df;
+}

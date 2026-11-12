@@ -1,7 +1,7 @@
 const TABS = [
   {
     id: 'home',
-    label: 'Home',
+    label: 'Overview',
     path: 'M3 10.5 12 3l9 7.5M5.5 9.5V20h13V9.5',
   },
   {
@@ -23,7 +23,7 @@ const TABS = [
 
 function BottomNav({ page, onNavigate }) {
   return (
-    <nav className="bottom-nav">
+    <nav className="bottom-nav" aria-label="Resident navigation">
       {TABS.map((tab) => (
         <button
           key={tab.id}

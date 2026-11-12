@@ -1,0 +1,509 @@
+/* Motion is decorative; metrics always settle at the actual API value. */
+.data-orbit {
+  stroke-dasharray: 5 10;
+  animation: energy-data-flow 3s linear infinite;
+}
+.liquid-wave {
+  animation: energy-wave 5s ease-in-out infinite alternate;
+}
+.is-spinning {
+  animation: energy-spin 1s linear infinite;
+}
+.energy-dashboard {
+  animation: content-enter 0.35s ease both;
+}
+@keyframes energy-data-flow {
+  to {
+    stroke-dashoffset: -45;
+  }
+}
+@keyframes energy-wave {
+  from {
+    transform: translateX(-10px);
+  }
+  to {
+    transform: translateX(10px);
+  }
+}
+@keyframes energy-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes ring-enter {
+  from {
+    stroke-dasharray: 0 100;
+  }
+}
+@keyframes content-enter {
+  from {
+    opacity: 0;
+    transform: translateY(7px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@media (min-width: 1450px) {
+  .municipal-metrics {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+@media (max-width: 1100px) {
+  .municipal-shell {
+    grid-template-columns: 195px minmax(0, 1fr);
+  }
+  .municipal-content {
+    padding: 1.7rem;
+  }
+  .municipal-header {
+    padding: 1rem 1.5rem;
+  }
+  .municipal-hero-grid {
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  }
+  .workspace-badge {
+    display: none;
+  }
+  .municipal-analysis {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .municipal-analysis .distribution-content {
+    flex-wrap: nowrap;
+    gap: 2rem;
+  }
+  .energy-metrics-grid {
+    gap: 0.8rem;
+  }
+  .energy-metric {
+    padding: 1rem;
+  }
+  .metric-top > span:first-child {
+    font-size: 0.7rem;
+  }
+  .metric-number {
+    font-size: 1.65rem;
+  }
+}
+@media (max-width: 800px) {
+  .municipal-shell {
+    display: block;
+  }
+  .municipal-header {
+    min-height: 75px;
+    padding: 0.85rem 1.15rem;
+  }
+  .staff-session {
+    gap: 0.6rem;
+  }
+  .staff-identity,
+  .staff-logout span {
+    display: none;
+  }
+  .staff-logout {
+    padding: 0.45rem;
+  }
+  .municipal-sidebar {
+    display: block;
+    padding: 0.4rem 0.8rem;
+    border-right: 0;
+    border-bottom: 1px solid #dfe6ec;
+    background: #ffffffd9;
+  }
+  .municipal-sidebar nav {
+    flex-direction: row;
+    gap: 0.25rem;
+    overflow-x: auto;
+    padding-bottom: 0.2rem;
+  }
+  .municipal-sidebar nav a {
+    flex: 1 0 auto;
+    justify-content: center;
+    gap: 0.4rem;
+    padding: 0.65rem 0.7rem;
+    font-size: 0.7rem;
+    white-space: nowrap;
+  }
+  .municipal-sidebar nav .ui-icon {
+    width: 16px;
+    height: 16px;
+  }
+  .sidebar-label,
+  .sidebar-note,
+  .sidebar-support,
+  .nav-active-dot {
+    display: none;
+  }
+  .municipal-content {
+    padding: 1.5rem 1.1rem 2rem;
+  }
+  .app-header-inner {
+    padding: 0.85rem 1.2rem;
+    min-height: 72px;
+  }
+  .app-main {
+    padding: 1.6rem 1.2rem 2rem;
+  }
+  .energy-hero-grid {
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    gap: 1rem;
+  }
+  .energy-analysis-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+  .energy-analysis-grid .distribution-content {
+    flex-direction: row;
+    gap: 1.7rem;
+  }
+  .distribution-visual {
+    max-width: 230px;
+  }
+  .distribution-legend {
+    flex: 1;
+  }
+  .energy-metrics-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .municipal-metrics {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .household-card,
+  .gauge-card {
+    padding: 1.1rem;
+  }
+  .scene-footer {
+    gap: 0.5rem;
+  }
+  .scene-footer strong {
+    font-size: 0.7rem;
+  }
+  .scene-footer small {
+    font-size: 0.7rem;
+  }
+  .scene-footer .ui-icon {
+    width: 17px;
+  }
+  .gauge-value strong {
+    font-size: 2rem;
+  }
+  .gauge-value small {
+    font-size: 0.7rem;
+  }
+  .gauge-note {
+    font-size: 0.7rem;
+  }
+  .gauge-card-heading {
+    font-size: 0.7rem;
+  }
+  .gauge-card-heading > .ui-icon {
+    width: 17px;
+  }
+  .notice-banner {
+    flex-wrap: wrap;
+  }
+  .notice-banner .text-button {
+    margin-left: 2.2rem;
+  }
+  .panel,
+  .request-card {
+    padding: 1.35rem;
+  }
+  .chart-instruction {
+    display: none;
+  }
+  .reading-attention {
+    flex-wrap: wrap;
+  }
+  .reading-attention > div:nth-child(2) {
+    flex: 1;
+  }
+  .reading-attention .text-button {
+    margin-left: 3.4rem;
+  }
+  .date-filter .filter-title {
+    width: 100%;
+  }
+  .date-filter label {
+    flex: 1 1 140px;
+  }
+  .date-filter button {
+    flex: 1;
+  }
+}
+@media (max-width: 540px) {
+  h1 {
+    font-size: 1.55rem;
+  }
+  .page-heading {
+    align-items: flex-start;
+    margin-bottom: 1.35rem;
+    gap: 0.6rem;
+  }
+  .page-description {
+    font-size: 0.76rem;
+    max-width: 240px;
+  }
+  .refresh-button {
+    padding: 0.6rem;
+    min-height: 37px;
+  }
+  .refresh-button > span {
+    display: none;
+  }
+  .refresh-button > .ui-icon {
+    width: 17px;
+    height: 17px;
+  }
+  .portal-label {
+    display: none;
+  }
+  .portal-tabs {
+    margin-bottom: 1rem;
+  }
+  .energy-hero-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+  .household-card {
+    padding: 1rem 1.15rem;
+  }
+  .energy-scene {
+    max-width: 400px;
+  }
+  .scene-footer strong {
+    font-size: 0.72rem;
+  }
+  .gauge-card {
+    padding: 1.1rem 1.3rem 0.9rem;
+  }
+  .energy-gauge {
+    max-width: 260px;
+  }
+  .gauge-value strong {
+    font-size: 2.6rem;
+  }
+  .gauge-value small {
+    font-size: 0.7rem;
+  }
+  .gauge-note {
+    font-size: 0.7rem;
+  }
+  .gauge-card-heading {
+    font-size: 0.75rem;
+  }
+  .gauge-card-footer {
+    font-size: 0.7rem;
+  }
+  .energy-section-heading {
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 0.7rem;
+  }
+  .energy-section-heading h2 {
+    font-size: 1.02rem;
+  }
+  .energy-stat-section > .energy-section-heading {
+    align-items: center;
+  }
+  .energy-stat-section > .energy-section-heading > div:first-child {
+    flex: 1;
+  }
+  .energy-stat-section > .energy-section-heading .eyebrow {
+    font-size: 0.7rem;
+  }
+  .energy-stat-section > .energy-section-heading h2 {
+    font-size: 0.9rem;
+  }
+  .segmented-control button {
+    font-size: 0.7rem;
+    padding: 0.35rem 0.6rem;
+  }
+  .metric-number {
+    font-size: 1.8rem;
+  }
+  .metric-top > span:first-child {
+    font-size: 0.71rem;
+  }
+  .metric-note {
+    font-size: 0.7rem;
+  }
+  .energy-metric {
+    border-radius: 20px;
+    padding: 1rem 0.9rem;
+  }
+  .metric-icon {
+    width: 28px;
+    height: 30px;
+    border-radius: 9px;
+  }
+  .metric-icon > .ui-icon {
+    width: 16px;
+    height: 16px;
+  }
+  .energy-analysis-grid .distribution-content {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  .distribution-visual {
+    max-width: 240px;
+  }
+  .distribution-legend {
+    width: 100%;
+  }
+  .distribution-legend button {
+    min-height: 38px;
+    font-size: 0.73rem;
+  }
+  .distribution-legend button strong {
+    font-size: 0.76rem;
+  }
+  .distribution-legend button small {
+    font-size: 0.7rem;
+  }
+  .chart-axis {
+    font-size: 22px;
+  }
+  .chart-summary strong {
+    font-size: 1.5rem;
+  }
+  .chart-summary > div > span {
+    font-size: 0.7rem;
+  }
+  .chart-footnote {
+    font-size: 0.7rem;
+  }
+  .usage-hero {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 1.5rem 1.25rem;
+    gap: 0.3rem;
+  }
+  .usage-hero .energy-gauge {
+    max-width: 285px;
+  }
+  .usage-hero .gauge-value strong {
+    font-size: 3.6rem;
+  }
+  .usage-hero-stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.8rem;
+    padding: 0.5rem 0 0.2rem;
+    text-align: center;
+  }
+  .usage-hero-stats > div {
+    padding: 0;
+    border: 0;
+  }
+  .usage-hero-stats span {
+    font-size: 0.7rem;
+  }
+  .usage-hero-stats strong {
+    font-size: 1.4rem;
+  }
+  .usage-hero-stats p {
+    font-size: 0.7rem;
+  }
+  .date-filter {
+    padding: 1.1rem;
+    gap: 0.65rem;
+  }
+  .date-filter label {
+    flex: 1 1 110px;
+  }
+  .date-filter button {
+    font-size: 0.72rem;
+    padding: 0.6rem;
+  }
+  .month-toggle {
+    font-size: 0.78rem;
+  }
+  .month-toggle strong {
+    font-size: 0.88rem;
+  }
+  .month-toggle > span {
+    gap: 0.5rem;
+  }
+  .panel,
+  .request-card {
+    padding: 1.2rem;
+    border-radius: 18px;
+  }
+  .municipal-content {
+    padding: 1.35rem 1rem 2rem;
+  }
+  .municipal-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .municipal-sidebar nav a {
+    font-size: 0.7rem;
+    padding: 0.6rem;
+  }
+  .municipal-sidebar nav a .ui-icon {
+    display: none;
+  }
+  .municipal-alerts-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.7rem;
+  }
+  .network-card .scene-footer strong {
+    font-size: 1rem;
+  }
+  .network-card .scene-footer > div:last-child strong {
+    font-size: 0.7rem;
+  }
+  .municipal-analysis .distribution-content {
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+  .municipal-analysis .distribution-legend {
+    flex-basis: auto;
+  }
+  .reading-attention {
+    padding: 1rem;
+    gap: 0.7rem;
+  }
+  .reading-attention .text-button {
+    margin-left: 3rem;
+  }
+  .request-card .detail-row {
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+  .request-card .detail-row dd {
+    text-align: left;
+  }
+  .account-form > button[type='submit'] {
+    width: 100%;
+  }
+  .filter-form button {
+    flex-grow: 1;
+  }
+  .auth-form {
+    padding: 1.6rem;
+  }
+  .secure-label {
+    gap: 0.35rem;
+    font-size: 0.7rem;
+  }
+  th,
+  td {
+    padding: 0.8rem 0.6rem;
+    font-size: 0.72rem;
+  }
+  .pagination > span {
+    flex-basis: 100%;
+    margin-bottom: 0.25rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

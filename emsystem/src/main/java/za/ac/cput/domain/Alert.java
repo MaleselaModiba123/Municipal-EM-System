@@ -30,10 +30,42 @@ public class Alert {
     @Column(nullable = false, updatable = false)
     private LocalDateTime timestamp;
 
+    @Column(length = 13)
+    private String userId;
+
+    private Integer meterId;
+
+    @Column(nullable = false)
+    private boolean acknowledged = false;
+
+    private LocalDateTime acknowledgedAt;
+
+    @Version
+    @com.fasterxml.jackson.annotation.JsonProperty(access = com.fasterxml.jackson.annotation.JsonProperty.Access.READ_ONLY)
+    private Long version;
+
+    @Column(nullable = false) private boolean resolved = false;
+    private LocalDateTime resolvedAt;
+    private String resolvedBy;
+    @Column(length = 1000) private String resolutionNote;
+
     @Builder
     public Alert(String type, String message) {
         this.type = type;
         this.message = message;
-        this.timestamp = LocalDateTime.now();
+        this.timestamp = LocalDateTime.now(java.time.ZoneId.of("Africa/Johannesburg"));
+    }
+
+    /*
+     * Jackson builds an incoming request body with the no-arg constructor and
+     * setters, so the builder constructor above never runs for an alert created
+     * through the REST API and the timestamp would be null. This guarantees the
+     * value is set however the object was constructed.
+     */
+    @PrePersist
+    protected void onCreate() {
+        if (this.timestamp == null) {
+            this.timestamp = LocalDateTime.now(java.time.ZoneId.of("Africa/Johannesburg"));
+        }
     }
 }

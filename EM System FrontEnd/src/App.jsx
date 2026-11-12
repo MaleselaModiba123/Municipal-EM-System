@@ -1,59 +1,86 @@
-import { useState } from 'react'
+import { useEffect } from 'react'
 import Layout from './components/Layout.jsx'
+import MunicipalLayout from './components/MunicipalLayout.jsx'
 import Login from './pages/Login.jsx'
 import Register from './pages/Register.jsx'
-import Home from './pages/Home.jsx'
-import Usage from './pages/Usage.jsx'
-import Alerts from './pages/Alerts.jsx'
-import Account from './pages/Account.jsx'
+import MunicipalRoutes from './routing/MunicipalRoutes.jsx'
+import ResidentRoutes from './routing/ResidentRoutes.jsx'
+import useNavigation from './hooks/useNavigation.js'
+import useSession from './hooks/useSession.js'
+import { isMunicipalUser, permittedPath, residentPaths } from './routing/paths.js'
 
-// Pages that are reachable from the bottom tab bar
-const TAB_PAGES = ['home', 'usage', 'alerts', 'account']
+export default function App() {
+  const { path, navigate } = useNavigation()
+  const { user, setUser, loading, error, setError, signingOut, signIn, signOut } =
+    useSession(navigate)
 
-function App() {
-  const [page, setPage] = useState('login')
-  const [user, setUser] = useState(null)
+  useEffect(() => {
+    if (loading) return
+    const destination = permittedPath(user, path)
+    if (destination !== path) navigate(destination, true)
+  }, [loading, user, path, navigate])
 
-  const handleLogin = (user) => {
-    setUser(user)
-    setPage('home')
-  }
-
-  const handleLogout = () => {
-    setUser(null)
-    setPage('login')
-  }
-
-  let content
-  if (page === 'home') {
-    content = <Home user={user} onNavigate={setPage} />
-  } else if (page === 'usage') {
-    content = <Usage onBack={() => setPage('home')} />
-  } else if (page === 'alerts') {
-    content = <Alerts onBack={() => setPage('home')} />
-  } else if (page === 'account') {
-    content = <Account user={user} onLogout={handleLogout} />
-  } else if (page === 'register') {
-    content = (
-      <Register
-        onRegister={handleLogin}
-        onSwitchToLogin={() => setPage('login')}
-      />
+  const notice = error && (
+    <p className="form-error" role="alert">
+      {error}
+    </p>
+  )
+  if (loading)
+    return (
+      <Layout>
+        {notice}
+        <p role="status">Restoring your session…</p>
+      </Layout>
     )
-  } else {
-    content = (
-      <Login
-        onLogin={handleLogin}
-        onSwitchToRegister={() => setPage('register')}
-      />
+
+  if (!user) {
+    return (
+      <Layout>
+        {notice}
+        {path === '/register' ? (
+          <Register onRegister={signIn} onSwitchToLogin={() => navigate('/login')} />
+        ) : (
+          <Login
+            onLogin={signIn}
+            onSwitchToRegister={() => {
+              setError('')
+              navigate('/register')
+            }}
+          />
+        )}
+      </Layout>
     )
   }
+
+  if (isMunicipalUser(user)) {
+    return (
+      <MunicipalLayout
+        path={path}
+        user={user}
+        onNavigate={navigate}
+        onLogout={signOut}
+        signingOut={signingOut}
+      >
+        {notice}
+        <MunicipalRoutes path={permittedPath(user, path)} onNavigate={navigate} />
+      </MunicipalLayout>
+    )
+  }
+
+  const page =
+    Object.entries(residentPaths).find(([, url]) => url === path.split('?')[0])?.[0] || 'home'
+  const residentNavigate = (page) => navigate(residentPaths[page] || '/resident')
 
   return (
-    <Layout page={page} onNavigate={setPage} showNav={TAB_PAGES.includes(page)}>
-      {content}
+    <Layout page={page} onNavigate={residentNavigate} showNav>
+      {notice}
+      <ResidentRoutes
+        page={page}
+        user={user}
+        onNavigate={residentNavigate}
+        onUpdate={setUser}
+        onLogout={signOut}
+      />
     </Layout>
   )
 }
-
-export default App

@@ -1,1 +1,15 @@
 .claude/launch.json
+
+# Build outputs, machine files, local databases and credentials
+**/target/
+**/node_modules/
+**/dist/
+**/.DS_Store
+**/*.mv.db
+**/*.trace.db
+**/.env
+**/.env.*
+!**/.env.example
+
+# Private local database backups
+.local-backups/

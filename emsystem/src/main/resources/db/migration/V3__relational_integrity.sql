@@ -1,0 +1,9 @@
+ALTER TABLE users ADD CONSTRAINT fk_user_zone FOREIGN KEY(zone_id) REFERENCES zones(zone_id);
+ALTER TABLE smart_meters ADD CONSTRAINT fk_meter_zone FOREIGN KEY(zone_id) REFERENCES zones(zone_id);
+ALTER TABLE smart_meters ADD CONSTRAINT fk_meter_user FOREIGN KEY(user_id) REFERENCES users(user_id);
+ALTER TABLE usage_records ADD CONSTRAINT fk_usage_user FOREIGN KEY(user_id) REFERENCES users(user_id);
+ALTER TABLE usage_records ADD CONSTRAINT fk_usage_meter FOREIGN KEY(meter_id) REFERENCES smart_meters(meter_id);
+ALTER TABLE alerts ADD CONSTRAINT fk_alert_user FOREIGN KEY(user_id) REFERENCES users(user_id);
+ALTER TABLE alerts ADD CONSTRAINT fk_alert_meter FOREIGN KEY(meter_id) REFERENCES smart_meters(meter_id);
+ALTER TABLE meter_readings ADD CONSTRAINT fk_reading_user FOREIGN KEY(user_id) REFERENCES users(user_id);
+ALTER TABLE meter_readings ADD CONSTRAINT fk_reading_meter FOREIGN KEY(meter_id) REFERENCES smart_meters(meter_id);

@@ -10,14 +10,14 @@ class SmartMeterFactoryTest {
 
     @Test
     void buildSmartMeter() {
-        SmartMeter smartMeter = SmartMeterFactory.buildSmartMeter(5, "HSE-00123");
+        SmartMeter smartMeter = SmartMeterFactory.buildSmartMeter("CT-0001234", 5, "HSE-00123");
         assertNotNull(smartMeter);
         System.out.println(smartMeter.toString());
     }
 
     @Test
     void buildSmartMeterWithFail() {
-        SmartMeter smartMeter = SmartMeterFactory.buildSmartMeter(-1, "");
+        SmartMeter smartMeter = SmartMeterFactory.buildSmartMeter("", -1, "");
         assertNull(smartMeter);
     }
 }

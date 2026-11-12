@@ -4,6 +4,7 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import za.ac.cput.domain.User;
+import za.ac.cput.factory.AddressFactory;
 import za.ac.cput.factory.UserFactory;
 import za.ac.cput.repository.UserRepository;
 
@@ -14,6 +15,7 @@ import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 @SpringBootTest
+@org.springframework.transaction.annotation.Transactional
 class UserServiceTest {
 
     @Autowired
@@ -22,8 +24,13 @@ class UserServiceTest {
     @Autowired
     private UserRepository userRepository;
 
+    @Autowired private za.ac.cput.repository.ZoneRepository zones;
+    private int zoneId;
+    @org.junit.jupiter.api.BeforeEach void area() { zoneId = zones.save(new za.ac.cput.domain.Zone("Test", "Test")).getZoneId(); }
+
     private User newUser(String userId, String email) {
-        return UserFactory.buildUser(userId, "Thabo Modiba", email, "Password123", 5);
+        return UserFactory.buildUser(userId, "Thabo Modiba", email, "Password123", zoneId,
+                AddressFactory.buildAddress("12", "Long Street", "Bellville", "Cape Town", "7530"));
     }
 
     @Test
@@ -72,6 +79,6 @@ class UserServiceTest {
 
         assertEquals("Thabo Modiba", userService.read(id).getName());
         userService.delete(id);
-        assertNull(userService.read(id));
+        assertThrows(org.springframework.web.server.ResponseStatusException.class, () -> userService.read(id));
     }
 }

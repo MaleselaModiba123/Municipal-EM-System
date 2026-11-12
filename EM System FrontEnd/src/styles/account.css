@@ -1,0 +1,310 @@
+/* Account, notifications and loading states use the same energy surfaces. */
+.with-liquid .gauge-value small {
+  display: inline-block;
+  color: #fff;
+  background: #152739d9;
+  border-radius: 7px;
+  padding: 0.2rem 0.35rem;
+}
+.data-state {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  min-height: 140px;
+  color: #6d7884;
+  font-size: 0.82rem;
+}
+.data-loader {
+  display: inline-block;
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  border: 2px solid #dfe6ec;
+  border-top-color: #6688ab;
+  animation: energy-spin 0.9s linear infinite;
+}
+.data-error {
+  padding: 0.5rem 0 1rem;
+}
+.alerts-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1.4rem;
+  flex-wrap: wrap;
+}
+.resident-alert {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+}
+.resident-alert > div {
+  min-width: 0;
+  flex: 1;
+}
+.resident-alert-icon {
+  display: grid;
+  place-items: center;
+  width: 43px;
+  height: 47px;
+  border-radius: 14px;
+  color: #b9913e;
+  background: #fcf3df;
+  flex-shrink: 0;
+}
+.resident-alert.is-acknowledged .resident-alert-icon {
+  background: #e9eff5;
+  color: #6f869e;
+}
+.resident-alert h2 {
+  font-size: 0.82rem;
+  letter-spacing: 0.025em;
+  margin: 0;
+  color: #636e78;
+}
+.resident-alert p {
+  font-size: 0.82rem;
+  color: #6c7782;
+  margin: 0.7rem 0;
+}
+.notification-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  color: #697683;
+  font-size: 0.7rem;
+  margin-bottom: 1rem;
+}
+.notification-meta > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.review-feedback {
+  border-left: 2px solid #acc0d5;
+  background: #f0f4f9;
+  padding: 0.65rem 0.9rem;
+  border-radius: 0 8px 8px 0;
+}
+.account-identity {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  border: 1px solid #dae2e9;
+  border-radius: 18px;
+  padding: 1.3rem 1.5rem;
+  background: #e8eef5;
+  margin-bottom: 1.5rem;
+}
+.account-avatar {
+  display: grid;
+  place-items: center;
+  width: 57px;
+  height: 60px;
+  background: #d3dfeb;
+  color: #57718b;
+  font-size: 1rem;
+  font-weight: 600;
+  border-radius: 18px;
+  flex-shrink: 0;
+}
+.account-identity > div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  min-width: 0;
+}
+.account-identity strong {
+  font-size: 0.94rem;
+  color: #485c71;
+  font-weight: 600;
+}
+.account-identity > div > span {
+  color: #607182;
+  font-size: 0.76rem;
+  overflow-wrap: anywhere;
+}
+.account-identity small {
+  color: #617182;
+  font-size: 0.7rem;
+}
+.account-identity > .status-pill {
+  margin-left: auto;
+}
+.account-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 1.4rem;
+  align-items: start;
+}
+.account-form .energy-section-heading {
+  margin-bottom: 0.2rem;
+}
+.form-divider {
+  color: #66788b;
+  font-size: 0.8rem;
+  border-top: 1px solid #e0e7ee;
+  padding-top: 1.25rem;
+  margin: 0.5rem 0 0;
+}
+.address-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+.address-fields label:nth-child(2) {
+  grid-column: auto;
+}
+.account-form p.field-hint {
+  margin: -0.4rem 0 0;
+  font-size: 0.7rem;
+  color: #64717e;
+}
+.account-meter .energy-scene {
+  max-width: 380px;
+}
+.assigned-meter-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0.8rem 0 0;
+}
+.assigned-meter-label strong {
+  font-size: 0.9rem;
+  font-weight: 550;
+  color: #506479;
+}
+.property-reference {
+  color: #687684;
+  font-size: 0.72rem;
+  margin: 0.7rem 0 0;
+  overflow-wrap: anywhere;
+}
+.request-status-row {
+  border-bottom: 1px solid #e2e8ee;
+  padding: 1rem 0;
+}
+.request-status-row > div {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #6a85a0;
+}
+.request-status-row strong {
+  font-size: 0.76rem;
+  font-weight: 550;
+  color: #546677;
+}
+.request-status-row .status-badge {
+  margin-left: auto;
+  font-size: 0.61rem;
+}
+.request-status-row p {
+  color: #6b7987;
+  font-size: 0.73rem;
+  margin: 0.6rem 0 0;
+}
+.privacy-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.8rem;
+  background: #ecf1f6;
+  border-color: #d9e1e9;
+}
+.privacy-card > .ui-icon {
+  color: #7991aa;
+}
+.privacy-card strong {
+  color: #51677e;
+  font-size: 0.8rem;
+  font-weight: 550;
+}
+.privacy-card p {
+  color: #677889;
+  font-size: 0.72rem;
+  margin: 0.3rem 0 0;
+}
+.meter-request-prompt {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+  padding: 1.3rem;
+  background: #eef3f8;
+  border-radius: 16px;
+  color: #7d93aa;
+}
+.meter-request-prompt p {
+  text-align: center;
+  font-size: 0.76rem;
+  color: #617386;
+  margin: 0;
+}
+.success-message {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: #4a637c;
+  border: 1px solid #d2dde8;
+  border-radius: 13px;
+  background: #ebf2f8;
+  padding: 0.9rem 1.1rem;
+  font-size: 0.78rem;
+}
+.logout-button > .ui-icon {
+  margin-right: 0.45rem;
+}
+@media (max-width: 800px) {
+  .account-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+}
+@media (max-width: 540px) {
+  .account-identity {
+    padding: 1.1rem;
+    gap: 0.75rem;
+  }
+  .account-avatar {
+    width: 44px;
+    height: 47px;
+    border-radius: 15px;
+  }
+  .account-identity > .status-pill {
+    display: none;
+  }
+  .account-identity small {
+    font-size: 0.64rem;
+  }
+  .account-identity > div > span {
+    font-size: 0.7rem;
+  }
+  .resident-alert {
+    gap: 0.7rem;
+  }
+  .resident-alert-icon {
+    width: 32px;
+    height: 36px;
+    border-radius: 11px;
+  }
+  .resident-alert .alert-title {
+    align-items: flex-start;
+  }
+  .resident-alert h2 {
+    font-size: 0.73rem;
+  }
+  .resident-alert p {
+    font-size: 0.76rem;
+  }
+  .notification-meta {
+    font-size: 0.65rem;
+    gap: 0.5rem;
+  }
+  .alerts-toolbar .segmented-control button {
+    font-size: 0.65rem;
+  }
+}

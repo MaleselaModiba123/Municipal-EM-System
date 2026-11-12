@@ -1,0 +1,27 @@
+flowchart TB
+    subgraph UI[React browser application]
+        R[Resident portal<br/>Usage, alerts, account, meter requests]
+        M[Municipal portal — ADMIN<br/>Overview, inventory, approvals, operations, audit]
+        CLIENT[Shared Fetch client<br/>Session cookies, CSRF header, API error handling]
+        R --> CLIENT
+        M --> CLIENT
+    end
+    CLIENT -->|HTTP JSON requests| PROXY[Vite development proxy :5173<br/>Nginx static host and API proxy in deployment]
+    subgraph BACKEND[Spring Boot application :8080]
+        SECURITY[Spring Security<br/>Server session, CSRF, ADMIN / RESIDENT access]
+        API[Spring MVC REST controllers<br/>Auth, resident, municipal, meters, readings, usage, alerts]
+        SERVICES[Transactional business services<br/>Accounts and BCrypt, meter requests and assignment<br/>Reading validation, interval consumption, high-use rules, audit]
+        REPO[Spring Data JPA repositories<br/>Foreign keys, uniqueness, optimistic versions and row locks]
+        SECURITY --> API --> SERVICES --> REPO
+    end
+    PROXY --> SECURITY
+    REPO --> DB[(MySQL :3306<br/>Users, zones, meters<br/>Readings, usage, alerts<br/>Meter-link requests, audit events)]
+    FLYWAY[Flyway V1–V5<br/>Startup migrations<br/>Hibernate validates schema] --> DB
+    subgraph PLANNED[Future extension — not implemented]
+        IOT[IoT devices or dataset replay<br/>Timestamped telemetry adapter]
+        GRID[Connected grid assets<br/>Substations, feeders, cables, transformers]
+        AI[Evaluated AI models<br/>Patterns, anomalies, demand<br/>Later equipment health and maintenance]
+    end
+    IOT -. proposed ingestion .-> API
+    GRID -. proposed domain extension .-> SERVICES
+    SERVICES -. proposed analytics integration .-> AI

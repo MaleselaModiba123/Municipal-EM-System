@@ -5,9 +5,9 @@ import za.ac.cput.domain.UsageRecord;
 import za.ac.cput.util.Helper;
 
 public class UsageRecordFactory {
-    public static UsageRecord buildUsageRecord(int userId, int meterId, DateRange period, double usageKwh) {
+    public static UsageRecord buildUsageRecord(String userId, int meterId, DateRange period, double usageKwh) {
         if (
-                Helper.isIntNotValid(userId) ||
+                !Helper.isValidUserId(userId) ||
                         Helper.isIntNotValid(meterId) ||
                         period == null ||
                         Helper.isDoubleNotValid(usageKwh)

@@ -1,0 +1,61 @@
+name: Verify
+on: [push, pull_request]
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+          cache-dependency-path: emsystem/pom.xml
+      - run: mvn --batch-mode verify
+        working-directory: emsystem
+  frontend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: EM System FrontEnd/package-lock.json
+      - run: npm ci
+        working-directory: EM System FrontEnd
+      - run: npm run format:check
+        working-directory: EM System FrontEnd
+      - run: npm run lint
+        working-directory: EM System FrontEnd
+      - run: npm test
+        working-directory: EM System FrontEnd
+      - run: npm run build
+        working-directory: EM System FrontEnd
+  mysql:
+    runs-on: ubuntu-latest
+    services:
+      mysql:
+        image: mysql:8.4
+        env:
+          MYSQL_ROOT_PASSWORD: ci-password
+          MYSQL_DATABASE: emstest
+        ports: ['3306:3306']
+        options: >-
+          --health-cmd="mysqladmin ping -h localhost -pci-password"
+          --health-interval=10s --health-timeout=5s --health-retries=12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+          cache-dependency-path: emsystem/pom.xml
+      - run: >-
+          mvn --batch-mode verify
+          -Dspring.datasource.url=jdbc:mysql://localhost:3306/emstest
+          -Dspring.datasource.driver-class-name=com.mysql.cj.jdbc.Driver
+          -Dspring.datasource.username=root
+          -Dspring.datasource.password=ci-password
+        working-directory: emsystem

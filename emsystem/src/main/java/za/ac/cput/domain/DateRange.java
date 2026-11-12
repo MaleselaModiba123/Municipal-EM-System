@@ -12,7 +12,9 @@ import java.time.LocalDate;
 @ToString
 public class DateRange {
 
+    @jakarta.validation.constraints.NotNull
     private LocalDate startDate;
+    @jakarta.validation.constraints.NotNull
     private LocalDate endDate;
 
     @Builder
@@ -23,6 +25,9 @@ public class DateRange {
         this.endDate = endDate;
     }
 
+    @jakarta.validation.constraints.AssertTrue(message = "End date must be on or after start date.")
+    public boolean isValid() { return startDate != null && endDate != null && !endDate.isBefore(startDate); }
+
     public boolean contains(LocalDate date) {
         return date != null
                 && !date.isBefore(startDate)
@@ -30,6 +35,7 @@ public class DateRange {
     }
 
     public long lengthInDays() {
+        if (!isValid()) throw new IllegalArgumentException("Invalid date range.");
         return java.time.temporal.ChronoUnit.DAYS.between(startDate, endDate) + 1;
     }
 }

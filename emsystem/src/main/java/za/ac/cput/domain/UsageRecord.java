@@ -18,16 +18,24 @@ public class UsageRecord {
     private int usageId;
 
     @Column(nullable = false)
-    private int userId;
+    @jakarta.validation.constraints.NotBlank
+    @jakarta.validation.constraints.Pattern(regexp = "\\d{13}")
+    private String userId;
 
     @Column(nullable = false)
     private int meterId;
+
+    @com.fasterxml.jackson.annotation.JsonProperty(access = com.fasterxml.jackson.annotation.JsonProperty.Access.READ_ONLY)
+    @Column(nullable = false)
+    private int zoneId;
 
     @Embedded
     @AttributeOverrides({
             @AttributeOverride(name = "startDate", column = @Column(name = "period_start")),
             @AttributeOverride(name = "endDate", column = @Column(name = "period_end"))
     })
+    @jakarta.validation.Valid
+    @jakarta.validation.constraints.NotNull
     private DateRange period;
 
     @PositiveOrZero
@@ -35,7 +43,7 @@ public class UsageRecord {
     private double usageKwh;
 
     @Builder
-    public UsageRecord(int userId, int meterId, DateRange period, double usageKwh) {
+    public UsageRecord(String userId, int meterId, DateRange period, double usageKwh) {
         this.userId = userId;
         this.meterId = meterId;
         this.period = period;

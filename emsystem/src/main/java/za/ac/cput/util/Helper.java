@@ -5,7 +5,7 @@ import java.time.LocalDate;
 public class Helper {
 
     public static boolean isNullOrEmpty(String s) {
-        if (s == null || s.isEmpty())
+        if (s == null || s.isBlank())
             return true;
         return false;
     }
@@ -17,7 +17,7 @@ public class Helper {
     }
 
     public static boolean isDoubleNotValid(double d) {    //checks double
-        if (d < 0)
+        if (!Double.isFinite(d) || d < 0)
             return true;
         return false;
     }
@@ -25,7 +25,7 @@ public class Helper {
         if (userId == null || userId.isEmpty()) {
             return false;
         }
-        String userIdRegex = "^[A-Za-z0-9]+$"; // Alphanumeric characters only
+        String userIdRegex = "^\\d{13}$";
         return userId.matches(userIdRegex);
     }
 
@@ -43,6 +43,14 @@ public class Helper {
             return false;
         }
         return password.matches(".*[A-Za-z].*") && password.matches(".*\\d.*");
+    }
+
+    // South African postal codes are four digits
+    public static boolean isValidPostalCode(String postalCode) {
+        if (postalCode == null) {
+            return false;
+        }
+        return postalCode.matches("\\d{4}");
     }
 
     public static boolean isValidDateRange(LocalDate startDate, LocalDate endDate) {
