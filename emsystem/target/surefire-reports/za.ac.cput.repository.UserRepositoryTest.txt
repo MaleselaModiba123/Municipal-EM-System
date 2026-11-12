@@ -1,4 +1,0 @@
--------------------------------------------------------------------------------
-Test set: za.ac.cput.repository.UserRepositoryTest
--------------------------------------------------------------------------------
-Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.145 s -- in za.ac.cput.repository.UserRepositoryTest
