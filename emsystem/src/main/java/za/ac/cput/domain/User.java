@@ -81,11 +81,7 @@ public class User {
             this.registeredAt = LocalDateTime.now(java.time.ZoneId.of("Africa/Johannesburg"));
     }
 
-    /*
-     * Jackson builds an incoming request body with the no-arg constructor and
-     * setters, so the builder constructor never runs for a user registered
-     * through the REST API and registeredAt would be null.
-     */
+    
     @PrePersist
     protected void onCreate() {
         register();
